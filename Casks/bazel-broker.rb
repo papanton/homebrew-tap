@@ -1,8 +1,8 @@
 # Homebrew cask for the Bazel Broker menu-bar app.
 # Install:  brew install --cask papanton/tap/bazel-broker
 cask "bazel-broker" do
-  version "0.1.0"
-  sha256 "424f4cb8b40e73513026a3ada4972851f98ba5cc23990b9e361dad07a5571e81"
+  version "0.1.1"
+  sha256 "dc20c06d0e44ebc50f7dc1d5466eb5e0dab5efa73de40a0335ab8386f83cf67b"
 
   url "https://github.com/papanton/bazel-broker/releases/download/v#{version}/BrokerMenuBar-#{version}.zip"
   name "Bazel Broker"
