@@ -19,13 +19,18 @@ cask "bazel-broker" do
     system_command "/usr/bin/open", args: ["-a", "#{appdir}/BrokerMenuBar.app"]
   end
 
-  uninstall quit:      "com.bazelbroker.menubar",
-            launchctl: "com.bazelbroker.broker"
+  # Only quit the app on uninstall/upgrade. Homebrew runs `uninstall` on EVERY
+  # upgrade/reinstall too, so booting out the daemon here would stop the running
+  # broker on each upgrade. The daemon is a per-user LaunchAgent the app installs
+  # itself and is meant to outlive the app, so its teardown lives in `zap`
+  # (`brew uninstall --zap`) instead.
+  uninstall quit: "com.bazelbroker.menubar"
 
-  zap trash: [
-    "~/Library/Application Support/BazelBroker",
-    "~/Library/LaunchAgents/com.bazelbroker.broker.plist",
-    "~/.config/bazel-broker",
-    "~/.local/state/bazel-broker",
-  ]
+  zap launchctl: "com.bazelbroker.broker",
+      trash:     [
+        "~/Library/Application Support/BazelBroker",
+        "~/Library/LaunchAgents/com.bazelbroker.broker.plist",
+        "~/.config/bazel-broker",
+        "~/.local/state/bazel-broker",
+      ]
 end
